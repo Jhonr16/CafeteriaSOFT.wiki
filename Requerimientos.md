@@ -9,7 +9,7 @@
 | **RF03** | Combos paso a paso | El sistema debe guiar al cliente paso a paso para armar su combo (eligiendo bebida, plato, acompañamiento y postre opcional) aplicándole el precio especial de paquete. |
 | **RF04** | Creación y control de pedidos | Permitir armar una orden con varios productos, revisar el total y mover el pedido por sus diferentes estados (`CREADO`, `EN PREPARACION`, `LISTO` .). |
 | **RF05** | Notificaciones a estaciones | Apenas un pedido cambie de estado, el sistema tiene que avisarle automáticamente a **Cocina**, **Caja** y **Mesero** con los datos de la orden. |
-| **RF06** | Promociones dinámicas | El sistema debe aplicar de forma automática o simulada los descuentos por horario o día (como el *Happy Hour*, o , *all you can eat*) al momento de sacar la cuenta. |
+| **RF06** | Promociones dinámicas | El sistema debe aplicar de forma automática o simulada los descuentos por horario o día (como el *Happy Hour*) al momento de sacar la cuenta. |
 | **RF07** | Cuadre de ventas y turno | Mostrar el reporte de los pedidos ya pagados y el total de la plata recogida en la sesión de trabajo actual. |
 | **RF08** | Validación de disponibilidad | Verificar que los productos o adiciones que pida el cliente estén activos en el menú antes de dejarlos meter al pedido. |
 | **RF09** | Historial de pedidos | Guardar en memoria la lista de los pedidos que se van procesando para poder consultarlos en cualquier momento del turno. |
