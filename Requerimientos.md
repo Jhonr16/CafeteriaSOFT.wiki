@@ -2,7 +2,7 @@
 
 ## 1. Requisitos Funcionales 
 
-| ID | Requisito Funcional |
+| ID | Requisito Funcional | Descripción |
 | :--- | :--- | :--- |
 | **RF01** | Catálogo de productos | El sistema debe mostrar los platos y bebidas disponibles, junto con sus precios al dia y las adiciones que se le pueden poner. |
 | **RF02** | Personalización de productos | El usuario tiene que poder armar su producto agregandole la adicion de su preferencia, calculando la cuenta al instante y actualizando la descripcion. |
@@ -19,7 +19,7 @@
 
 ## 2. Requisitos No Funcionales 
 
-| ID | Requisito No Funcional |
+| ID | Requisito No Funcional | Descripción |
 | :--- | :--- | :--- |
 | **RNF01** | Núcleo independiente | Toda la lógica del negocio debe estar aislada; la consola y la interfaz gráfica tienen que trabajar con el mismo núcleo sin duplicar código. |
 | **RNF02** | Código extensible | Estructurar el código con patrones (*Decorator*, *Strategy*, *Observer*) para que meter nuevas adiciones, promos o estaciones sea crear clases nuevas sin dañar lo que ya sirve. |
