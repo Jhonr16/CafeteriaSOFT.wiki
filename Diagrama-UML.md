@@ -170,6 +170,7 @@ classDiagram
         class PersonalizacionServicio {
             +validarDisponibilidad(ItemMenu item) void
             +aplicarAdiciones(ItemMenu base, List~String~ codigosAdicion) ItemMenu
+            +aplicarAdicionesConItems(ItemMenu base, List~ItemMenu~ adicionesSeleccionadas) ItemMenu
         }
 
         class ComboServicio {
@@ -209,8 +210,11 @@ classDiagram
             -EstacionCocina estacionCocina
             -EstacionCaja estacionCaja
             -EstacionMesero estacionMesero
+            +crearProducto(...) ProductoBase
+            +actualizarProducto(...) ItemMenu
             +listarCatalogo() List~ItemMenu~
             +personalizarProducto(String codigoBase, List~String~ codigosAdicion) ItemMenu
+            +personalizarConItems(String codigoBase, List~ItemMenu~ adiciones) ItemMenu
             +crearYRegistrarCombo(...) ComboItem
             +iniciarPedido(String cliente) Pedido
             +agregarItem(String idPedido, ItemMenu item) void
@@ -235,6 +239,7 @@ classDiagram
         class VentanaApp {
             -CafeteriaNucleo nucleo
             -Pedido pedidoActual
+            -refrescarCatalogoYCombos() void
         }
     }
 
