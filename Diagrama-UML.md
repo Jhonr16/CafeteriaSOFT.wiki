@@ -296,3 +296,264 @@ classDiagram
     ConsolaApp --> CafeteriaNucleo
     VentanaApp --> CafeteriaNucleo
 ```
+<img width="1038" height="741" alt="casos de uso" src="https://github.com/user-attachments/assets/fd3d33fe-8dd9-4ca9-a659-678cf6c52c0c" />
+
+---
+## Patrón Decorator (Personalización de Productos)
+
+```mermaid
+classDiagram
+    direction TB
+
+    class PersonalizacionServicio {
+        <<Client>>
+        +validarDisponibilidad(ItemMenu item) void
+        +aplicarAdiciones(ItemMenu base, List~String~ codigosAdicion) ItemMenu
+        +aplicarAdicionesConItems(ItemMenu base, List~ItemMenu~ adicionesSeleccionadas) ItemMenu
+    }
+
+    class ItemMenu {
+        <<Component>>
+        -String codigo
+        -String nombre
+        -double precioBase
+        -TipoItem tipo
+        -boolean disponible
+        +getDescripcionDetallada()* String
+        +calcularPrecio()* double
+    }
+
+    class ProductoBase {
+        <<ConcreteComponent>>
+        +getDescripcionDetallada() String
+        +calcularPrecio() double
+    }
+
+    class ComboItem {
+        <<ConcreteComponent>>
+        -ItemMenu bebida
+        -ItemMenu plato
+        -ItemMenu acompanamiento
+        -ItemMenu postreOpcional
+        -double precioEspecialCombo
+        +getDescripcionDetallada() String
+        +calcularPrecio() double
+    }
+
+    class AdicionDecorator {
+        <<Decorator>>
+        #ItemMenu itemDecorado
+        -double precioAdicion
+        -String nombreAdicion
+        +getDescripcionDetallada() String
+        +calcularPrecio() double
+    }
+
+    class LecheAlmendraDecorator {
+        <<ConcreteDecorator>>
+        +LecheAlmendraDecorator(ItemMenu itemDecorado)
+    }
+
+    class ExtraShotEspressoDecorator {
+        <<ConcreteDecorator>>
+        +ExtraShotEspressoDecorator(ItemMenu itemDecorado)
+    }
+
+    class SalsaCarameloDecorator {
+        <<ConcreteDecorator>>
+        +SalsaCarameloDecorator(ItemMenu itemDecorado)
+    }
+
+    class QuesoExtraDecorator {
+        <<ConcreteDecorator>>
+        +QuesoExtraDecorator(ItemMenu itemDecorado)
+    }
+
+    PersonalizacionServicio ..> ItemMenu : envuelve
+    PersonalizacionServicio ..> AdicionDecorator : instancia
+    ProductoBase --|> ItemMenu
+    ComboItem --|> ItemMenu
+    AdicionDecorator --|> ItemMenu
+    AdicionDecorator o-- ItemMenu : itemDecorado
+    LecheAlmendraDecorator --|> AdicionDecorator
+    ExtraShotEspressoDecorator --|> AdicionDecorator
+    SalsaCarameloDecorator --|> AdicionDecorator
+    QuesoExtraDecorator --|> AdicionDecorator
+```
+## Patrón Strategy (Promociones Dinámicas)
+
+```mermaid
+classDiagram
+    direction TB
+
+    class CafeteriaNucleo {
+        <<Client>>
+        +configurarPromocion(EstrategiaPromocion estrategia) void
+    }
+
+    class PedidoServicio {
+        <<Context>>
+        -EstrategiaPromocion estrategiaPromocion
+        +setEstrategiaPromocion(EstrategiaPromocion estrategia) void
+        +aplicarPromocion(Pedido pedido, LocalDateTime momento) void
+    }
+
+    class EstrategiaPromocion {
+        <<Strategy>>
+        +getNombrePromocion()* String
+        +esAplicable(LocalDateTime momento)* boolean
+        +calcularDescuento(double subtotal, LocalDateTime momento)* double
+    }
+
+    class SinPromocionStrategy {
+        <<ConcreteStrategy>>
+        +getNombrePromocion() String
+        +esAplicable(LocalDateTime momento) boolean
+        +calcularDescuento(double subtotal, LocalDateTime momento) double
+    }
+
+    class HappyHourStrategy {
+        <<ConcreteStrategy>>
+        -double porcentajeDescuento
+        -int horaInicio
+        -int horaFin
+        -boolean forzarSimulacion
+        +getNombrePromocion() String
+        +esAplicable(LocalDateTime momento) boolean
+        +calcularDescuento(double subtotal, LocalDateTime momento) double
+    }
+
+    class PromoFinDeSemanaStrategy {
+        <<ConcreteStrategy>>
+        -double porcentajeDescuento
+        -boolean forzarSimulacion
+        +getNombrePromocion() String
+        +esAplicable(LocalDateTime momento) boolean
+        +calcularDescuento(double subtotal, LocalDateTime momento) double
+    }
+
+    class Pedido {
+        -double subtotal
+        -double descuentoAplicado
+        -double totalFinal
+        +recalcularSubtotal() void
+    }
+
+    CafeteriaNucleo --> PedidoServicio : configura estrategia
+    PedidoServicio o-- EstrategiaPromocion : estrategiaPromocion
+    PedidoServicio ..> Pedido : aplica descuento
+    SinPromocionStrategy ..|> EstrategiaPromocion
+    HappyHourStrategy ..|> EstrategiaPromocion
+    PromoFinDeSemanaStrategy ..|> EstrategiaPromocion
+```
+## Patrón Observer (Notificaciones a Estaciones)
+
+```mermaid
+classDiagram
+    direction TB
+
+    class PedidoServicio {
+        <<Client>>
+        -NotificacionServicio notificacionServicio
+        +crearPedido(String cliente) Pedido
+        +cambiarEstadoPedido(String idPedido, EstadoPedido nuevoEstado) void
+    }
+
+    class NotificacionServicio {
+        <<Subject>>
+        -List~ObservadorPedido~ observadores
+        -List~String~ logGlobalNotificaciones
+        +suscribir(ObservadorPedido observador) void
+        +desuscribir(ObservadorPedido observador) void
+        +notificarCambioEstado(Pedido pedido, EstadoPedido estadoAnterior, EstadoPedido nuevoEstado) void
+    }
+
+    class ObservadorPedido {
+        <<Observer>>
+        +getNombreEstacion()* String
+        +actualizar(Pedido pedido, EstadoPedido estadoAnterior, EstadoPedido nuevoEstado)* void
+    }
+
+    class EstacionCocina {
+        <<ConcreteObserver>>
+        -List~String~ notificacionesRecibidas
+        +getNombreEstacion() String
+        +actualizar(Pedido pedido, EstadoPedido estadoAnterior, EstadoPedido nuevoEstado) void
+    }
+
+    class EstacionCaja {
+        <<ConcreteObserver>>
+        -List~String~ notificacionesRecibidas
+        +getNombreEstacion() String
+        +actualizar(Pedido pedido, EstadoPedido estadoAnterior, EstadoPedido nuevoEstado) void
+    }
+
+    class EstacionMesero {
+        <<ConcreteObserver>>
+        -List~String~ notificacionesRecibidas
+        +getNombreEstacion() String
+        +actualizar(Pedido pedido, EstadoPedido estadoAnterior, EstadoPedido nuevoEstado) void
+    }
+
+    PedidoServicio --> NotificacionServicio : dispara evento
+    NotificacionServicio o-- ObservadorPedido : observadores
+    EstacionCocina ..|> ObservadorPedido
+    EstacionCaja ..|> ObservadorPedido
+    EstacionMesero ..|> ObservadorPedido
+```
+## Diagrama de Secuencia - Flujo Principal de Pedido
+
+```mermaid
+sequenceDiagram
+    actor Operador
+    participant Vista as VentanaApp / ConsolaApp
+    participant Nucleo as CafeteriaNucleo
+    participant Pers as PersonalizacionServicio
+    participant Dec as AdicionDecorator
+    participant PedServ as PedidoServicio
+    participant Strat as EstrategiaPromocion
+    participant Notif as NotificacionServicio
+    participant Est as EstacionCocina / Caja / Mesero
+
+    Note over Operador,Est: 1. Crear pedido (Observer)
+    Operador->>Vista: Iniciar pedido("Laura")
+    Vista->>Nucleo: iniciarPedido("Laura")
+    Nucleo->>PedServ: crearPedido("Laura")
+    PedServ->>Notif: notificarCambioEstado(pedido, null, CREADO)
+    Notif->>Est: actualizar(pedido, null, CREADO)
+    PedServ-->>Vista: Pedido (PED-101)
+
+    Note over Operador,Est: 2. Personalizar producto (Decorator)
+    Operador->>Vista: Elegir BEB01 + [ADD_ALMENDRA, ADD_SHOT]
+    Vista->>Nucleo: personalizarProducto("BEB01", adiciones)
+    Nucleo->>Pers: aplicarAdiciones(base, codigos)
+    Pers->>Pers: validarDisponibilidad(base)
+    Pers->>Dec: envolver con LecheAlmendra y ExtraShot
+    Pers-->>Vista: itemPersonalizado
+
+    Note over Operador,Est: 3. Agregar ítem y aplicar promoción (Strategy)
+    Vista->>Nucleo: agregarItem("PED-101", itemPersonalizado)
+    Nucleo->>PedServ: agregarItemAPedido("PED-101", itemPersonalizado)
+    PedServ->>Dec: calcularPrecio()
+    Dec-->>PedServ: 11000.0
+    PedServ->>Strat: calcularDescuento(subtotal, now)
+    Strat-->>PedServ: descuento
+    PedServ-->>Vista: totalFinal actualizado
+
+    Note over Operador,Est: 4. Cambiar estado y notificar (Observer)
+    Operador->>Vista: Cambiar estado a EN_PREPARACION
+    Vista->>Nucleo: cambiarEstado("PED-101", EN_PREPARACION)
+    Nucleo->>PedServ: cambiarEstadoPedido("PED-101", EN_PREPARACION)
+    PedServ->>Notif: notificarCambioEstado(pedido, CREADO, EN_PREPARACION)
+    loop Para cada observador suscrito
+        Notif->>Est: actualizar(pedido, CREADO, EN_PREPARACION)
+    end
+    PedServ-->>Vista: Confirmación
+```
+
+
+
+
+
+
+
